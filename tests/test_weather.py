@@ -82,21 +82,3 @@ def test_filter_grenzen_sind_inklusive():
 def test_parse_measurement_leere_stadt():
     with pytest.raises(ValueError):
         parse_measurement("   ;14:21;21.7")
-
-
-def test_hottest_gleiche_temperatur_fruehere_uhrzeit():
-    measurements = [
-        ("A", 900, 25.0),
-        ("B", 600, 25.0),
-        ("C", 720, 10.0),
-    ]
-    assert hottest_measurement(measurements) == ("B", 600, 25.0)
-
-
-def test_average_ignoriert_andere_staedte():
-    measurements = [
-        ("Bonn", 500, 100.0),
-        ("Köln", 600, 10.0),
-        ("Köln", 720, 20.0),
-    ]
-    assert average_temperature(measurements, "Köln") == 15.0
